@@ -1,4 +1,18 @@
-# LiveKit 전체 공부 로드맵
+# LiveKit 스터디 가이드
+
+## 이 문서의 역할
+
+이 디렉터리는 LiveKit 전체를 코드와 공식 문서를 함께 보며 이해하기 위한 스터디 가이드다.
+
+바로 시작하려면 아래 순서로 보면 된다.
+
+1. [전체 로드맵](./README.md)
+2. [1주차 가이드](./week-1/README.md)
+3. `livekit`, `ingress`, `egress`, `agents` 코드 읽기
+
+## 폴더 구조
+
+- `week-1/`: LiveKit 코어 개념과 서버 진입점을 읽는 첫 주 가이드
 
 ## 이 문서의 목표
 
@@ -28,6 +42,16 @@
 4. 모호한 부분만 다시 문서나 코드를 왕복한다.
 
 문서만 읽으면 추상적이고, 코드만 읽으면 맥락이 약하다. 둘을 항상 짝지어 읽는다.
+
+## 추천 시작점
+
+처음엔 아래처럼만 따라가면 된다.
+
+1. [1주차 Day 1](./week-1/01-ecosystem-and-vocabulary.md)로 전체 그림을 잡는다.
+2. [1주차 Day 2](./week-1/02-server-entry-and-config.md)에서 서버 부팅과 설정을 읽는다.
+3. [1주차 Day 3](./week-1/03-client-protocol-and-room-join.md)에서 join 흐름을 읽는다.
+4. [1주차 Day 4](./week-1/04-room-participant-track.md)에서 핵심 객체를 읽는다.
+5. [1주차 Day 5](./week-1/05-sfu-and-distributed-routing.md)에서 SFU와 멀티 노드 감각을 붙인다.
 
 ## 전체 학습 단계
 
@@ -173,6 +197,7 @@
 
 ### 1주차
 
+- [1주차 가이드](./week-1/README.md)
 - LiveKit 전체 지도와 서버 진입점
 - room, participant, signaling, client protocol의 뼈대
 

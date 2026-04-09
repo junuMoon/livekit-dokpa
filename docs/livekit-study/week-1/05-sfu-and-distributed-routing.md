@@ -1,4 +1,4 @@
-# 1주차 Day 5: SFU, 분산 라우팅, 주간 복습
+# 1주차 Day 5: SFU와 분산 라우팅 읽기
 
 ## 오늘의 목표
 
@@ -73,23 +73,11 @@
 - 왜 subscriber별 전달 상태를 `DownTrack`으로 따로 들고 있어야 할까?
 - 멀티 노드 환경에서 room이 node 사이를 자유롭게 떠다니지 않고, 특정 node에 붙는 이유는 무엇일까?
 
-## 1주차 복습 과제
+## 오늘 남겨야 할 산출물
 
-이번 주가 끝나면 아래 문서를 새로 쓰지 말고, 지금까지의 노트를 바탕으로 정리한다.
-
-1. "LiveKit 한 줄 정의"를 다시 쓴다.
-2. room join sequence를 다시 그린다.
-3. room / participant / track / downtrack / forwarder 관계도를 그린다.
-4. single-node와 multi-node 차이를 표로 정리한다.
-
-## 1주차 종료 기준
-
-아래를 말로 설명할 수 있으면 1주차 목표를 달성한 것이다.
-
-- 클라이언트가 room에 들어오는 전체 흐름
-- room 안에서 participant와 track이 관리되는 방식
-- subscriber마다 전달 상태가 달라질 수 있는 이유
-- Redis가 room placement에 쓰이는 방식
+1. `Forwarder`와 `DownTrack` 역할 비교 메모 1장
+2. room placement와 Redis routing 요약 1장
+3. SFU가 subscriber별로 다른 결정을 해야 하는 이유 5문장 정리
 
 ## 체크리스트
 
