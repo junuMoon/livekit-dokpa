@@ -10,6 +10,15 @@
 - room은 왜 특정 node에 배치되는가?
 - Redis는 LiveKit에서 단순 저장소가 아니라 어떤 coordination 역할을 하는가?
 
+## 오늘 여기까지만 이해하면 충분함
+
+오늘은 아래 네 가지가 남으면 성공이다.
+
+1. `Forwarder`는 무엇을 보낼지 결정한다.
+2. `DownTrack`은 subscriber 방향 전달 상태를 들고 있다.
+3. room은 멀티 노드에서 특정 RTC node에 붙는다.
+4. Redis는 node/room 매핑을 맞추는 데 쓰인다.
+
 ## 먼저 읽을 공식 문서
 
 1. <https://docs.livekit.io/reference/internals/livekit-sfu/>
@@ -29,6 +38,28 @@
 2. `livekit/pkg/sfu/downtrack.go`
 3. `livekit/pkg/routing/redisrouter.go`
 4. `livekit/pkg/routing/interfaces.go`
+
+아래 두 그림을 먼저 보고 읽으면 훨씬 덜 막힌다.
+
+```text
+published track
+   |
+   v
+Forwarder ---- decides layer / bitrate / pause
+   |
+   v
+DownTrack ---- sends to one subscriber
+```
+
+```text
+room "alpha"
+   |
+   v
+redis: room_name -> node_id
+   |
+   v
+rtc node A handles the room
+```
 
 ## 파일별로 무엇을 볼지
 
@@ -73,11 +104,30 @@
 - 왜 subscriber별 전달 상태를 `DownTrack`으로 따로 들고 있어야 할까?
 - 멀티 노드 환경에서 room이 node 사이를 자유롭게 떠다니지 않고, 특정 node에 붙는 이유는 무엇일까?
 
+## 막혀도 괜찮은 부분
+
+아래는 오늘 다 이해하지 못해도 괜찮다.
+
+- `Forwarder` 내부의 모든 수치 상수
+- padding이나 RTX 세부 처리
+- keepalive worker의 모든 운영 디테일
+
+핵심은 "누가 결정을 내리고, 누가 상태를 들고, room이 어디에 붙는가"다.
+
 ## 오늘 남겨야 할 산출물
 
 1. `Forwarder`와 `DownTrack` 역할 비교 메모 1장
 2. room placement와 Redis routing 요약 1장
 3. SFU가 subscriber별로 다른 결정을 해야 하는 이유 5문장 정리
+
+## 예시 답안
+
+예를 들어 이렇게 요약할 수 있으면 충분하다.
+
+> `Forwarder`는 네트워크 상태와 구독 품질에 따라 어떤 레이어를 보낼지 결정하는 쪽이다.  
+> `DownTrack`은 특정 subscriber에게 실제로 내려가는 전달 상태를 들고 있다.  
+> 그래서 subscriber마다 서로 다른 `DownTrack`과 전달 정책이 필요하다.  
+> 멀티 노드에서는 room이 특정 RTC node에 붙어야 하므로, Redis가 room과 node 매핑을 맞추는 기준점이 된다.
 
 ## 체크리스트
 

@@ -10,6 +10,15 @@
 - 왜 기본적으로 publish/subscriber peer connection을 나누는가?
 - join 요청이 들어와서 room session이 시작될 때 어떤 코드가 개입하는가?
 
+## 오늘 여기까지만 이해하면 충분함
+
+오늘은 아래 네 단계만 코드와 연결되면 성공이다.
+
+1. 클라이언트가 `/rtc`로 들어온다.
+2. request가 validate되고 `ParticipantInit`로 바뀐다.
+3. router가 어떤 RTC node가 room을 맡는지 찾는다.
+4. signal/session 흐름이 시작되고 subscriber connection이 준비된다.
+
 ## 먼저 읽을 공식 문서
 
 1. <https://docs.livekit.io/reference/internals/client-protocol/>
@@ -31,6 +40,19 @@
 2. `livekit/pkg/routing/interfaces.go`
 3. `livekit/pkg/service/signal.go`
 4. 필요하면 다시 `livekit/pkg/service/server.go`
+
+먼저 이 흐름도만 기억하고 코드를 읽는다.
+
+```text
+client
+  -> /rtc websocket
+  -> validate
+  -> ParticipantInit
+  -> router finds rtc node
+  -> signal session starts
+  -> room session starts
+  -> subscriber pc established
+```
 
 ## 읽는 포인트
 
@@ -74,6 +96,16 @@
 - join 단계에서 이미 room placement와 node routing이 개입되는 이유는 무엇일까?
 - message source/sink 추상화는 멀티 노드 환경에서 어떤 이점을 줄까?
 
+## 막혀도 괜찮은 부분
+
+아래는 오늘 완전히 이해하지 못해도 된다.
+
+- protobuf 메시지 타입 전부
+- gzip/base64로 감싸진 join request 처리 세부
+- signal relay 내부 구현 디테일
+
+오늘은 join 흐름의 큰 단계만 잡으면 된다.
+
 ## 오늘 남겨야 할 산출물
 
 1. "client join sequence" 8~12단계 메모
@@ -94,6 +126,15 @@
 7. subscriber pc established
 8. publish path opens when needed
 ```
+
+## 예시 답안
+
+예를 들어 signaling과 media 분리를 이렇게 적을 수 있으면 충분하다.
+
+> signaling은 연결을 협상하고 제어 메시지를 주고받는 경로다.  
+> media는 실제 오디오/비디오가 흐르는 경로다.  
+> LiveKit은 두 경로를 나눠서 join과 publish 타이밍을 더 안정적으로 관리한다.  
+> 그래서 client는 먼저 room에 들어오고, 실제 publish connection은 필요할 때 별도로 열 수 있다.
 
 ## 꼭 확인할 포인트
 

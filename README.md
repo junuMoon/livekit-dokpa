@@ -6,9 +6,10 @@
 
 바로 시작하려면 아래 순서로 보면 된다.
 
-1. 이 `README.md`로 전체 로드맵을 훑는다.
-2. [1주차 가이드](./week-1/README.md)로 첫 주 읽기 순서를 잡는다.
-3. `livekit`, `ingress`, `egress`, `agents` 코드 읽기로 들어간다.
+1. WebRTC 용어가 낯설면 [선수지식 메모](./prerequisites.md)부터 읽는다.
+2. 이 `README.md`로 전체 로드맵을 훑는다.
+3. [1주차 가이드](./week-1/README.md)로 첫 주 읽기 순서를 잡는다.
+4. `livekit`, `ingress`, `egress`, `agents` 코드 읽기로 들어간다.
 
 ## 폴더 구조
 
@@ -48,11 +49,12 @@
 
 처음엔 아래처럼만 따라가면 된다.
 
-1. [1주차 Day 1](./week-1/01-ecosystem-and-vocabulary.md)로 전체 그림을 잡는다.
-2. [1주차 Day 2](./week-1/02-server-entry-and-config.md)에서 서버 부팅과 설정을 읽는다.
-3. [1주차 Day 3](./week-1/03-client-protocol-and-room-join.md)에서 join 흐름을 읽는다.
-4. [1주차 Day 4](./week-1/04-room-participant-track.md)에서 핵심 객체를 읽는다.
-5. [1주차 Day 5](./week-1/05-sfu-and-distributed-routing.md)에서 SFU와 멀티 노드 감각을 붙인다.
+1. [선수지식 메모](./prerequisites.md)로 WebRTC 용어를 최소한만 익힌다.
+2. [1주차 Day 1](./week-1/01-ecosystem-and-vocabulary.md)로 전체 그림을 잡는다.
+3. [1주차 Day 2](./week-1/02-server-entry-and-config.md)에서 서버 부팅과 설정을 읽는다.
+4. [1주차 Day 3](./week-1/03-client-protocol-and-room-join.md)에서 join 흐름을 읽는다.
+5. [1주차 Day 4](./week-1/04-room-participant-track.md)에서 핵심 객체를 읽는다.
+6. [1주차 Day 5](./week-1/05-sfu-and-distributed-routing.md)에서 SFU와 멀티 노드 감각을 붙인다.
 
 ## 전체 학습 단계
 

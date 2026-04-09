@@ -10,6 +10,15 @@
 - participant는 어떤 책임을 가지는가?
 - media track은 room 안에서 어떻게 관리되는가?
 
+## 오늘 여기까지만 이해하면 충분함
+
+오늘은 아래 구조만 머릿속에 남으면 성공이다.
+
+1. `Room`은 방 전체 상태를 들고 있다.
+2. `ParticipantImpl`은 개별 세션의 중심 객체다.
+3. `RoomTrackManager`는 room 안의 published track 목록과 변경 알림을 담당한다.
+4. `MediaTrack`은 단순 데이터가 아니라 수신/관측/품질조절이 붙은 객체다.
+
 ## 읽을 로컬 코드
 
 아래 순서대로 읽는다.
@@ -20,6 +29,25 @@
 4. `livekit/pkg/rtc/mediatrack.go`
 
 오늘은 문서보다 코드 비중이 크다. 필요하면 Day 3의 client protocol 문서를 옆에 두고 다시 참고한다.
+
+먼저 관계를 이렇게 단순화해서 본다.
+
+```text
+Room
+  |- participants: ParticipantImpl
+  |- track manager: RoomTrackManager
+  \- room-wide state
+
+ParticipantImpl
+  |- signaling / transport
+  |- publish / subscribe state
+  \- owns or interacts with tracks
+
+MediaTrack
+  |- receiver
+  |- loss / quality feedback
+  \- forwarding-related callbacks
+```
 
 ## 파일별로 무엇을 볼지
 
@@ -78,6 +106,16 @@
 - `roomtrackmanager`의 notifier는 어떤 타이밍 문제를 풀기 위해 존재하는가?
 - `MediaTrack`과 `DownTrack`은 왜 분리되어야 하는가?
 
+## 막혀도 괜찮은 부분
+
+오늘은 아래가 다 안 보여도 괜찮다.
+
+- `participant.go`의 모든 필드
+- migration, reconnect, metrics 세부 정책
+- codec regression의 상세 조건
+
+핵심은 객체 경계와 책임 분리를 잡는 것이다.
+
 ## 오늘 남겨야 할 산출물
 
 1. room 상태도 1장
@@ -105,6 +143,15 @@ Track:
 - observes
 - forwards
 ```
+
+## 예시 답안
+
+예를 들어 세 객체를 이렇게 요약할 수 있으면 충분하다.
+
+> `Room`은 참가자와 room-wide 상태를 관리하는 상위 객체다.  
+> `ParticipantImpl`은 개별 사용자의 signaling, publish, subscribe 상태를 들고 있는 세션 중심 객체다.  
+> `RoomTrackManager`는 room 안에 publish된 track 목록과 변경 알림을 관리한다.  
+> `MediaTrack`은 들어온 미디어를 그냥 저장하는 값이 아니라, 수신과 품질 제어의 연결점이다.
 
 ## 체크리스트
 

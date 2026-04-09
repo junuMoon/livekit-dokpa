@@ -10,6 +10,24 @@
 - `livekit`, `ingress`, `egress`, `agents`는 각각 무슨 역할인가?
 - `Room`, `Participant`, `Track`, `Signal`, `SFU`는 서로 어떻게 연결되는가?
 
+## 시작 전에
+
+아래 용어가 낯설면 먼저 [선수지식 메모](../prerequisites.md)를 읽는다.
+
+- WebRTC
+- PeerConnection
+- Track
+- SFU
+
+## 오늘 여기까지만 이해하면 충분함
+
+오늘은 세부 구현을 몰라도 된다. 아래 네 가지만 확실하면 성공이다.
+
+1. LiveKit은 room 기반 실시간 플랫폼이다.
+2. `livekit` 서버와 `ingress`/`egress`/`agents`는 역할이 다르다.
+3. signaling과 media forwarding은 다른 층이다.
+4. agent도 결국 room에 들어오는 participant로 볼 수 있다.
+
 ## 먼저 읽을 공식 문서
 
 읽는 순서는 아래 그대로 추천한다.
@@ -59,6 +77,21 @@
 - room -> egress -> file/stream destination
 - agent runtime -> room participant
 
+아래 ASCII 그림을 먼저 보고 시작해도 좋다.
+
+```text
+client sdk
+   |
+   | signaling + webrtc
+   v
+livekit server
+  |      \
+  |       \__ agents (programmatic participant)
+  |
+  +--> ingress: external media -> room
+  \--> egress: room -> file/stream output
+```
+
 ### 2. 용어집을 만든다
 
 오늘은 최소한 아래 용어를 자기 말로 한 줄씩 적는다.
@@ -88,6 +121,16 @@ README를 읽을 때 구현 세부보다는 서비스 경계를 본다.
 - `livekit` 서버만으로 해결되는 문제와 `ingress`/`egress`/`agents`가 추가로 해결하는 문제는 무엇인가?
 - "participant"라는 개념으로 사람과 프로그램을 함께 모델링하는 장점은 무엇인가?
 
+## 막혀도 괜찮은 부분
+
+오늘은 아래가 잘 안 보여도 괜찮다.
+
+- client protocol 문서의 모든 단계
+- SFU 내부 bandwidth 조절 방식
+- 각 서비스의 세부 API
+
+오늘은 전체 박스와 책임 분리만 잡는 것이 목적이다.
+
 ## 남겨야 할 산출물
 
 오늘 끝나면 아래 세 가지를 반드시 남긴다.
@@ -95,6 +138,16 @@ README를 읽을 때 구현 세부보다는 서비스 경계를 본다.
 1. 용어집 10개
 2. 전체 아키텍처 박스 그림 1장
 3. "LiveKit은 무엇인가" 5문장 요약
+
+## 예시 답안
+
+예를 들어 "LiveKit은 무엇인가?"에 대해 이 정도로 적을 수 있으면 충분하다.
+
+> LiveKit은 WebRTC 기반의 room 중심 실시간 통신 플랫폼이다.  
+> `livekit` 서버는 room, participant, track, signaling, media forwarding을 담당한다.  
+> `ingress`는 외부 미디어를 room 안으로 넣고, `egress`는 room의 미디어를 바깥으로 내보낸다.  
+> `agents`는 AI나 자동화 로직이 participant처럼 room에 들어오게 해주는 런타임이다.  
+> 그래서 LiveKit은 단순 화상회의 서버라기보다 실시간 미디어 플랫폼에 가깝다.
 
 ## 체크리스트
 

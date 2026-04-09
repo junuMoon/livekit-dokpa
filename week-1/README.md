@@ -1,6 +1,7 @@
 # 1주차 가이드
 
 [상위 가이드로 돌아가기](../README.md)
+[선수지식 메모 먼저 보기](../prerequisites.md)
 
 ## 이번 주의 목표
 
@@ -16,11 +17,22 @@
 
 ## 읽는 순서
 
+0. WebRTC가 낯설면 [선수지식 메모](../prerequisites.md)
 1. [Day 1: 생태계와 핵심 용어](./01-ecosystem-and-vocabulary.md)
 2. [Day 2: 서버 진입점과 설정](./02-server-entry-and-config.md)
 3. [Day 3: Client Protocol과 room join](./03-client-protocol-and-room-join.md)
 4. [Day 4: room, participant, track 객체 읽기](./04-room-participant-track.md)
 5. [Day 5: SFU와 분산 라우팅](./05-sfu-and-distributed-routing.md)
+
+## 먼저 알고 가면 좋은 것
+
+1주차는 LiveKit 코어 구조를 잡는 주라서, 아래만 알고 있으면 충분하다.
+
+- WebRTC는 실시간 오디오/비디오/데이터 전송 기술이다.
+- `PeerConnection`은 연결 단위다.
+- `Track`은 오디오/비디오 한 줄기다.
+- `SFU`는 미디어를 섞지 않고 전달한다.
+- Redis는 멀티 노드 coordination에 쓰인다.
 
 ## 추천 시간 배분
 
