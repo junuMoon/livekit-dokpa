@@ -2,17 +2,18 @@
 
 ## 이 문서의 역할
 
-이 디렉터리는 LiveKit 전체를 코드와 공식 문서를 함께 보며 이해하기 위한 스터디 가이드다.
+이 저장소 루트는 LiveKit 전체를 코드와 공식 문서를 함께 보며 이해하기 위한 스터디 가이드다.
 
 바로 시작하려면 아래 순서로 보면 된다.
 
-1. [전체 로드맵](./README.md)
-2. [1주차 가이드](./week-1/README.md)
-3. `livekit`, `ingress`, `egress`, `agents` 코드 읽기
+1. 이 `README.md`로 전체 로드맵을 훑는다.
+2. [1주차 가이드](./week-1/README.md)로 첫 주 읽기 순서를 잡는다.
+3. `livekit`, `ingress`, `egress`, `agents` 코드 읽기로 들어간다.
 
 ## 폴더 구조
 
 - `week-1/`: LiveKit 코어 개념과 서버 진입점을 읽는 첫 주 가이드
+- `livekit/`, `ingress/`, `egress/`, `agents/`: 실제 코드 읽기 대상
 
 ## 이 문서의 목표
 
